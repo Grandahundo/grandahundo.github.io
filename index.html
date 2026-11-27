@@ -5,70 +5,238 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>方山川</title>
 <style>
+  :root {
+    --paper: #f6f8f5;
+    --ink: #202c28;
+    --muted: #4e5e57;
+    --accent: #315f4f;
+    --line: #ccd6cd;
+    --control-hover: #e6eee8;
+    --sans: system-ui, sans-serif;
+  }
+
   body {
     margin: 0;
-    padding: 48px 24px;
-    background: #fff;
-    color: #000;
-    font-family: Georgia, "Songti SC", serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
   }
-  img {
-    width: 320px;
-    max-width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    margin-bottom: 24px;
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+    grid-template-areas:
+      "identity photos"
+      "profile photos";
+    align-items: start;
+    gap: 2.25rem clamp(2.5rem, 7vw, 6rem);
+    max-width: 61rem;
+    margin-inline: auto;
+    padding: clamp(2.75rem, 8vw, 6.5rem) clamp(1.25rem, 5vw, 3rem);
   }
+
+  .identity {
+    grid-area: identity;
+  }
+
   h1 {
-    margin: 0 0 4px;
-    font-size: 28px;
+    margin: 0;
+    font-size: clamp(3.5rem, 7.5vw, 5.5rem);
+    line-height: 1.1;
+    letter-spacing: .04em;
     font-weight: normal;
   }
-  p {
-    margin: 4px 0;
+
+  .name-en {
+    margin: .375rem 0 1.375rem;
+    color: var(--accent);
+    font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+    line-height: 1.3;
   }
+
+  .details {
+    color: var(--muted);
+    font: .9375rem/1.75 var(--sans);
+  }
+
+  .details p {
+    margin: 0;
+  }
+
   .self-profile {
-    max-width: 65ch;
-    margin-top: 32px;
+    grid-area: profile;
+    max-width: 40rem;
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 1.5rem;
   }
+
   .self-profile h2 {
-    margin: 0 0 12px;
-    font-size: 22px;
+    margin: 0 0 .875rem;
+    font-size: 1.625rem;
     font-weight: normal;
+    scroll-margin-block-start: 1.5rem;
   }
+
   .self-profile p {
-    margin: 0 0 12px;
-    line-height: 1.6;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .self-profile p + p {
+    margin-block-start: 1em;
+  }
+
+  .portraits {
+    grid-area: photos;
+    margin: .25rem 0 0;
+  }
+
+  .portrait-frame {
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: .75rem;
+    background: var(--control-hover);
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    vertical-align: top;
+  }
+
+  .portrait-controls:not([hidden]) {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr 2.75rem;
+    align-items: center;
+    margin-block-start: .75rem;
+  }
+
+  .portrait-controls button {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--accent);
+    font: 1.125rem/1 var(--sans);
+    cursor: pointer;
+  }
+
+  .portrait-controls button:hover {
+    background: var(--control-hover);
+  }
+
+  .portrait-controls button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .portrait-count {
+    color: var(--muted);
+    font: .875rem/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  @media (max-width: 42rem) {
+    main {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "identity"
+        "photos"
+        "profile";
+    }
+
+    .portraits {
+      width: min(100%, 11.5rem);
+      justify-self: center;
+      margin: 0;
+    }
   }
 </style>
 </head>
 <body>
-  <img src="picture01.jpg" alt="方山川">
-  <img src="picture02.jpg" alt="方山川">
-  <h1>方山川</h1>
-  <p>Fang Shanchuan</p>
-  <p>Peking University 2024 — 2028</p>
-  <p>北京大学学生滑板协会会长 2025 — 2026</p>
-  <p>MiMo 2026 — 今</p>
-  <p>主要研究方向 Post-train</p>
-  <section class="self-profile" lang="en" aria-labelledby="self-profile">
-    <h2 id="self-profile">Self Profile</h2>
-    <p>
-      I’m an undergraduate at Peking University (Class of Zhi), majoring in Artificial Intelligence.
-      My research interests include <strong>understanding how LLMs behave over long horizons</strong>
-      and <strong>exploring what kinds of incentives can help them develop stronger capabilities</strong>.
-      I’m still learning the field and expect to discover new questions along the way. I’m advised by
-      Prof. Huishuai Zhang and currently work on the MiMo post-training team.
-    </p>
-    <p>
-      I began my research with GolfBench, a code-golf project in which I studied agent behavior in
-      long-horizon tasks. I’m currently working on <strong>agentic game development and play</strong>,
-      with a focus on improving consistency and encouraging LLMs to sustain their effort over long tasks.
-    </p>
-    <p>
-      Outside the lab, I enjoy skateboarding, bouldering, Chinese calligraphy, and philosophy.
-      I served as captain of the PKU Skateboard League for 2025-2026.
-    </p>
-  </section>
+  <main>
+    <header class="identity">
+      <h1>方山川</h1>
+      <p class="name-en" lang="en">Fang Shanchuan</p>
+      <div class="details">
+        <p lang="en">Peking University 2024 — 2028</p>
+        <p>北京大学学生滑板协会会长 2025 — 2026</p>
+        <p>MiMo 2026 — 今</p>
+        <p>主要研究方向 Post-train</p>
+      </div>
+    </header>
+
+    <figure class="portraits" aria-label="方山川的照片">
+      <div class="portrait-frame" id="portrait-frame">
+        <img src="picture01.jpg" alt="站在黑白壁画前的方山川" width="1279" height="1706">
+        <img src="picture02.jpg" alt="穿棕色外套的方山川侧影" width="1080" height="1440" hidden>
+      </div>
+      <figcaption class="portrait-controls" hidden>
+        <button type="button" aria-label="上一张照片" aria-controls="portrait-frame">
+          <span aria-hidden="true">←</span>
+        </button>
+        <span class="portrait-count" role="status"></span>
+        <button type="button" aria-label="下一张照片" aria-controls="portrait-frame">
+          <span aria-hidden="true">→</span>
+        </button>
+      </figcaption>
+    </figure>
+
+    <section class="self-profile" lang="en" aria-labelledby="self-profile">
+      <h2 id="self-profile">Self Profile</h2>
+      <p>
+        I’m an undergraduate at Peking University (Class of Zhi), majoring in Artificial Intelligence.
+        My research interests include <strong>understanding how LLMs behave over long horizons</strong>
+        and <strong>exploring what kinds of incentives can help them develop stronger capabilities</strong>.
+        I’m still learning the field and expect to discover new questions along the way. I’m advised by
+        Prof. Huishuai Zhang and currently work on the MiMo post-training team.
+      </p>
+      <p>
+        I began my research with GolfBench, a code-golf project in which I studied agent behavior in
+        long-horizon tasks. I’m currently working on <strong>agentic game development and play</strong>,
+        with a focus on improving consistency and encouraging LLMs to sustain their effort over long tasks.
+      </p>
+      <p>
+        Outside the lab, I enjoy skateboarding, bouldering, Chinese calligraphy, and philosophy.
+        I served as captain of the PKU Skateboard League for 2025-2026.
+      </p>
+    </section>
+  </main>
+
+  <script type="module">
+    const portraits = document.querySelector('.portraits');
+    const photos = portraits.querySelectorAll('img');
+    const controls = portraits.querySelector('.portrait-controls');
+    const count = portraits.querySelector('.portrait-count');
+    const [previous, next] = controls.querySelectorAll('button');
+    let current = 0;
+
+    function showPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      photos.forEach((photo, position) => {
+        photo.hidden = position !== current;
+      });
+      count.textContent = `${current + 1} / ${photos.length}`;
+    }
+
+    previous.addEventListener('click', () => showPhoto(current - 1));
+    next.addEventListener('click', () => showPhoto(current + 1));
+    controls.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+
+    showPhoto(0);
+    controls.hidden = false;
+  </script>
 </body>
 </html>
