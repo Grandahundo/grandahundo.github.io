@@ -14,7 +14,8 @@
   }
   img {
     width: 320px;
-    height: 480px;
+    max-width: 100%;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     margin-bottom: 24px;
   }
@@ -25,6 +26,19 @@
   }
   p {
     margin: 4px 0;
+  }
+  .self-profile {
+    max-width: 65ch;
+    margin-top: 32px;
+  }
+  .self-profile h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: normal;
+  }
+  .self-profile p {
+    margin: 0 0 12px;
+    line-height: 1.6;
   }
 </style>
 </head>
@@ -37,5 +51,24 @@
   <p>北京大学学生滑板协会会长 2025 — 2026</p>
   <p>MiMo 2026 — 今</p>
   <p>主要研究方向 Post-train</p>
+  <section class="self-profile" lang="en" aria-labelledby="self-profile">
+    <h2 id="self-profile">Self Profile</h2>
+    <p>
+      I’m an undergraduate at Peking University (Class of Zhi), majoring in Artificial Intelligence.
+      My research interests include <strong>understanding how LLMs behave over long horizons</strong>
+      and <strong>exploring what kinds of incentives can help them develop stronger capabilities</strong>.
+      I’m still learning the field and expect to discover new questions along the way. I’m advised by
+      Prof. Huishuai Zhang and currently work on the MiMo post-training team.
+    </p>
+    <p>
+      I began my research with GolfBench, a code-golf project in which I studied agent behavior in
+      long-horizon tasks. I’m currently working on <strong>agentic game development and play</strong>,
+      with a focus on improving consistency and encouraging LLMs to sustain their effort over long tasks.
+    </p>
+    <p>
+      Outside the lab, I enjoy skateboarding, bouldering, Chinese calligraphy, and philosophy.
+      I served as captain of the PKU Skateboard League for 2025-2026.
+    </p>
+  </section>
 </body>
 </html>
